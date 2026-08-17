@@ -1,109 +1,126 @@
 "use client";
 import React, { useState } from "react";
+import SectionHeader from "@/components/section-header";
 import { Button } from "./ui/button";
-import BlurFade from "./magicui/blur-fade";
-
 import emailjs from "@emailjs/browser";
 import { toast, Toaster } from "sonner";
-
-const BLUR_FADE_DELAY = 0.04;
+import { DATA } from "@/data/resume";
+import Link from "next/link";
 
 const Contact = () => {
-  const [formData, setformData] = useState({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
   });
-  const [loading, setloading] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setloading(true);
+    setLoading(true);
     emailjs
       .sendForm(
         process.env.NEXT_PUBLIC_SERVICE_ID!,
         process.env.NEXT_PUBLIC_TEMPLATE_ID!,
-        e.target,
+        e.target as HTMLFormElement,
         { publicKey: process.env.NEXT_PUBLIC_PUBLIC_KEY! }
       )
-      .then((result) => {
-        setformData({
-          name: "",
-          email: "",
-          message: "",
-        });
-        toast.success("Message Sent");
+      .then(() => {
+        setFormData({ name: "", email: "", message: "" });
+        toast.success("Message sent! I'll get back to you soon.");
       })
       .catch((error) => {
-        toast.error("Something went wrong with sending");
+        toast.error("Something went wrong. Please try again.");
         console.log(error);
       })
-      .finally(() => setloading(false));
+      .finally(() => setLoading(false));
   };
 
   return (
-    <section>
+    <section id="contact">
       <Toaster richColors />
-      <div className="grid  gap-4 px-4  md:px-6 w-full py-12">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
-          <div>
-            <div className="text-center">
-              <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-                Contact
-              </div>
-              <h2 className="text-2xl font-bold tracking-tighter sm:text-5xl py-2">
-                Contact Me
-              </h2>
+      <div className="space-y-6">
+        <SectionHeader
+          number="07"
+          title="Contact"
+          subtitle="Want to work together or just say hi? Drop me a message below, or reach out on socials."
+        />
+
+        {/* Social Links Panel */}
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 sm:gap-3">
+          {Object.entries(DATA.contact.social).map(([name, social]) => (
+            <Link
+              key={name}
+              href={social.url}
+              target="_blank"
+              className="group glass flex items-center justify-center sm:justify-start gap-2 rounded-lg px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm text-muted-foreground transition-all duration-300 hover:text-foreground hover:border-primary/30"
+            >
+              <social.icon className="size-3.5 sm:size-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
+              <span className="truncate">{social.name}</span>
+            </Link>
+          ))}
+        </div>
+
+        <div className="section-divider" />
+
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-muted-foreground">
+                Name
+              </label>
+              <input
+                type="text"
+                placeholder="Your name"
+                className="w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors"
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+                required
+                name="from_name"
+              />
             </div>
-            <div className="m-2 grid mx-2">
-              <form action="" className="mx-2" onSubmit={handleSubmit}>
-                <div className="text-xl">Name</div>
-                <input
-                  type="text"
-                  placeholder="Enter your name here..."
-                  className="block my-2 w-full p-2 rounded-xl  border-gray-500 border focus:bg-gray-100  dark:focus:bg-gray-900 focus:outline-none  "
-                  value={formData.name}
-                  onChange={(e) =>
-                    setformData({ ...formData, name: e.target.value })
-                  }
-                  required
-                  name="from_name"
-                />
-                <div className="text-xl">Email</div>
-                <input
-                  type="text"
-                  placeholder="name@example.com"
-                  className="block my-2 w-full p-2 rounded-xl  border-gray-500 border focus:bg-gray-100  dark:focus:bg-gray-900 focus:outline-none  "
-                  value={formData.email}
-                  onChange={(e) =>
-                    setformData({ ...formData, email: e.target.value })
-                  }
-                  required
-                  name="from_email"
-                />
-                <div className="text-xl">Message</div>
-                <textarea
-                  placeholder="Enter your message here..."
-                  className="block my-2 w-full p-2 rounded-xl  border-gray-500 border focus:bg-gray-100  dark:focus:bg-gray-900 focus:outline-none h-[80px] "
-                  value={formData.message}
-                  onChange={(e) =>
-                    setformData({ ...formData, message: e.target.value })
-                  }
-                  required
-                  name="message"
-                />
-                <div className="text-center py-2">
-                  <Button
-                    variant={"secondary"}
-                    className="w-[100px] hover:bg-gray-400 dark:hover:bg-gray-600 bg-gray-300 dark:bg-gray-900"
-                  >
-                    {loading ? "Submitting..." : `Submit`}
-                  </Button>
-                </div>
-              </form>
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-muted-foreground">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="name@example.com"
+                className="w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors"
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+                required
+                name="from_email"
+              />
             </div>
           </div>
-        </BlurFade>
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-muted-foreground">
+              Message
+            </label>
+            <textarea
+              placeholder="What are you working on?"
+              className="min-h-[120px] w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors resize-none"
+              value={formData.message}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
+              required
+              name="message"
+            />
+          </div>
+          <Button
+            type="submit"
+            disabled={loading}
+            className="font-medium rounded-lg"
+          >
+            {loading ? "Sending..." : "Send message"}
+          </Button>
+        </form>
       </div>
     </section>
   );
