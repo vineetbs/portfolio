@@ -162,7 +162,7 @@ export const DATA = {
       ],
       image: "/recpro.png",
       video:
-        "https://res.cloudinary.com/djlgptm0y/video/upload/recprooo_tks9ct.mp4",
+        "https://res.cloudinary.com/demovineet/video/upload/v1753111498/recprooo_tks9ct.mp4",
     },
     {
       title: "Notelinks",
@@ -193,7 +193,7 @@ export const DATA = {
       ],
       image: "/notelink.png",
       video:
-        "https://res.cloudinary.com/djlgptm0y/video/upload/httpsnotelinkapp.vercel.appnoteid_98t15rqoy4_mb8qmg.mp4",
+        "https://res.cloudinary.com/demovineet/video/upload/v1753110910/httpsnotelinkapp.vercel.appnoteid_98t15rqoy4_mb8qmg.mp4",
     },
   ],
 } as const;

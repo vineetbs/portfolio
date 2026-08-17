@@ -4,7 +4,6 @@ import Navbar from "@/components/navbar";
 import ScrollProgress from "@/components/scroll-progress";
 import Sidebar from "@/components/sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
@@ -83,18 +82,16 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <TooltipProvider delayDuration={0}>
-            <GradientMesh />
-            <CursorSpotlight />
-            <ScrollProgress />
-            <div className="mx-auto max-w-6xl px-3.5 sm:px-6 py-6 sm:py-16 lg:py-24">
-              <div className="grid lg:grid-cols-[280px_1fr] gap-6 sm:gap-8 lg:gap-12 items-start">
-                <Sidebar />
-                <div className="min-w-0">{children}</div>
-              </div>
+          <GradientMesh />
+          <CursorSpotlight />
+          <ScrollProgress />
+          <div className="mx-auto max-w-6xl px-3.5 sm:px-6 py-6 sm:py-16 lg:py-24">
+            <div className="grid lg:grid-cols-[280px_1fr] gap-6 sm:gap-8 lg:gap-12 items-start">
+              <Sidebar />
+              <div className="min-w-0">{children}</div>
             </div>
-            <Navbar />
-          </TooltipProvider>
+          </div>
+          <Navbar />
         </ThemeProvider>
       </body>
     </html>

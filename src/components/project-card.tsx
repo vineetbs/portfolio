@@ -110,14 +110,14 @@ export function ProjectCard({
       <Card
         className={cn(
           "glass flex flex-col overflow-hidden h-full rounded-xl transition-all duration-300",
-          featured && "sm:flex-row"
+          featured && "sm:flex-row items-stretch"
         )}
       >
         <Link
           href={href || "#"}
           className={cn(
-            "block cursor-pointer overflow-hidden relative",
-            featured ? "sm:w-1/2" : ""
+            "block cursor-pointer overflow-hidden relative bg-muted/20 flex items-center justify-center",
+            featured ? "sm:w-1/2 min-h-[200px] sm:min-h-full" : "w-full aspect-video"
           )}
         >
           {video && (
@@ -128,8 +128,7 @@ export function ProjectCard({
               muted
               playsInline
               className={cn(
-                "pointer-events-none mx-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-105",
-                featured ? "h-48 sm:h-full min-h-[180px]" : "h-44"
+                "pointer-events-none w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               )}
             />
           )}
@@ -140,8 +139,7 @@ export function ProjectCard({
               width={500}
               height={300}
               className={cn(
-                "w-full overflow-hidden object-cover object-top transition-transform duration-500 group-hover:scale-105",
-                featured ? "h-48 sm:h-full min-h-[180px]" : "h-44"
+                "w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               )}
             />
           )}
