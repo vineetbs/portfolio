@@ -17,13 +17,23 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    const serviceId = process.env.NEXT_PUBLIC_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_PUBLIC_KEY || process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      toast.error("EmailJS keys missing. Please set NEXT_PUBLIC_SERVICE_ID, NEXT_PUBLIC_TEMPLATE_ID, and NEXT_PUBLIC_PUBLIC_KEY in .env.local or Vercel.");
+      return;
+    }
+
     setLoading(true);
     emailjs
       .sendForm(
-        process.env.NEXT_PUBLIC_SERVICE_ID!,
-        process.env.NEXT_PUBLIC_TEMPLATE_ID!,
+        serviceId,
+        templateId,
         e.target as HTMLFormElement,
-        { publicKey: process.env.NEXT_PUBLIC_PUBLIC_KEY! }
+        publicKey
       )
       .then(() => {
         setFormData({ name: "", email: "", message: "" });
@@ -31,7 +41,7 @@ const Contact = () => {
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again.");
-        console.log(error);
+        console.error("EmailJS Error:", error);
       })
       .finally(() => setLoading(false));
   };
