@@ -189,7 +189,12 @@ export function ProjectCard({
             {links && links.length > 0 && (
               <div className="flex flex-row flex-wrap items-start gap-1.5">
                 {links?.map((link, idx) => (
-                  <Link href={link?.href} key={idx} target="_blank">
+                  <Link
+                    href={link?.href}
+                    key={idx}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <Badge
                       key={idx}
                       className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] cursor-pointer hover:bg-primary/10 transition-colors"
