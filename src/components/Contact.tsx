@@ -7,6 +7,11 @@ import { toast, Toaster } from "sonner";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 
+const MAX_NAME_LENGTH = 100;
+const MAX_EMAIL_LENGTH = 254;
+const MAX_MESSAGE_LENGTH = 2000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
@@ -17,7 +22,30 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      toast.error("Please fill in every field.");
+      return;
+    }
+
+    if (
+      name.length > MAX_NAME_LENGTH ||
+      email.length > MAX_EMAIL_LENGTH ||
+      message.length > MAX_MESSAGE_LENGTH
+    ) {
+      toast.error("That message is too long. Please shorten it.");
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
     const serviceId = process.env.NEXT_PUBLIC_SERVICE_ID;
     const templateId = process.env.NEXT_PUBLIC_TEMPLATE_ID;
     const publicKey = process.env.NEXT_PUBLIC_PUBLIC_KEY || process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -39,9 +67,8 @@ const Contact = () => {
         setFormData({ name: "", email: "", message: "" });
         toast.success("Message sent! I'll get back to you soon.");
       })
-      .catch((error) => {
+      .catch(() => {
         toast.error("Something went wrong. Please try again.");
-        console.error("EmailJS Error:", error);
       })
       .finally(() => setLoading(false));
   };
@@ -63,6 +90,7 @@ const Contact = () => {
               key={name}
               href={social.url}
               target="_blank"
+              rel="noopener noreferrer"
               className="group glass flex items-center justify-center sm:justify-start gap-2 rounded-lg px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm text-muted-foreground transition-all duration-300 hover:text-foreground hover:border-primary/30"
             >
               <social.icon className="size-3.5 sm:size-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
@@ -88,6 +116,7 @@ const Contact = () => {
                   setFormData({ ...formData, name: e.target.value })
                 }
                 required
+                maxLength={MAX_NAME_LENGTH}
                 name="from_name"
               />
             </div>
@@ -104,6 +133,7 @@ const Contact = () => {
                   setFormData({ ...formData, email: e.target.value })
                 }
                 required
+                maxLength={MAX_EMAIL_LENGTH}
                 name="from_email"
               />
             </div>
@@ -120,6 +150,7 @@ const Contact = () => {
                 setFormData({ ...formData, message: e.target.value })
               }
               required
+              maxLength={MAX_MESSAGE_LENGTH}
               name="message"
             />
           </div>

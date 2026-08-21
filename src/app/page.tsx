@@ -43,6 +43,7 @@ export default function Page() {
                 <Link
                   href="https://stackmentalist.com"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="text-foreground underline underline-offset-4 decoration-muted-foreground/40 hover:decoration-primary transition-colors font-medium"
                 >
                   StackMentalist Ventures
@@ -124,6 +125,7 @@ export default function Page() {
                   <Link
                     href="https://stackmentalist.com"
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-foreground hover:text-primary transition-colors underline underline-offset-4 decoration-muted-foreground/40 font-medium inline-flex items-center gap-1"
                   >
                     StackMentalist Ventures
