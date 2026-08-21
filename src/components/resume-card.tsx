@@ -1,5 +1,6 @@
 "use client";
 
+import { BulletListItem } from "@/components/bullet-list";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -100,10 +101,7 @@ export const ResumeCard = ({
             {highlights?.length ? (
               <ul className="space-y-2">
                 {highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-2">
-                    <span className="text-primary mt-0.5 shrink-0">&#8227;</span>
-                    <span className="leading-relaxed">{highlight}</span>
-                  </li>
+                  <BulletListItem key={highlight}>{highlight}</BulletListItem>
                 ))}
               </ul>
             ) : (

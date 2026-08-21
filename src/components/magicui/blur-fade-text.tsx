@@ -1,16 +1,17 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { useMemo } from "react";
+import {
+  BlurFadeVariant,
+  createBlurFadeVariants,
+} from "@/components/magicui/blur-fade-variants";
 
 interface BlurFadeTextProps {
   text: string;
   className?: string;
-  variant?: {
-    hidden: { y: number; opacity?: number; filter?: string };
-    visible: { y: number; opacity?: number; filter?: string };
-  };
+  variant?: BlurFadeVariant;
   duration?: number;
   characterDelay?: number;
   delay?: number;
@@ -27,11 +28,7 @@ const BlurFadeText = ({
   animateByCharacter = false,
   duration = 0.4,
 }: BlurFadeTextProps) => {
-  const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: "blur(8px)" },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
+  const combinedVariants = variant || createBlurFadeVariants(yOffset, "8px");
   const characters = useMemo(() => Array.from(text), [text]);
 
   if (animateByCharacter) {

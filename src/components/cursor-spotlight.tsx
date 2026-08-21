@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { spotlightGradient } from "@/lib/utils";
 
 export default function CursorSpotlight() {
   const spotlightRef = useRef<HTMLDivElement>(null);
@@ -10,7 +11,7 @@ export default function CursorSpotlight() {
     if (!el) return;
 
     const handleMouseMove = (e: MouseEvent) => {
-      el.style.background = `radial-gradient(400px circle at ${e.clientX}px ${e.clientY}px, hsl(243 75% 65% / 0.04), transparent 60%)`;
+      el.style.background = spotlightGradient(e.clientX, e.clientY, 400, 0.04);
     };
 
     const handleMouseLeave = () => {

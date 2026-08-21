@@ -5,6 +5,15 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function spotlightGradient(
+  x: number,
+  y: number,
+  size: number,
+  opacity: number
+) {
+  return `radial-gradient(${size}px circle at ${x}px ${y}px, hsl(243 75% 65% / ${opacity}), transparent 60%)`;
+}
+
 export function formatDate(date: string) {
   let currentDate = new Date().getTime();
   if (!date.includes("T")) {
