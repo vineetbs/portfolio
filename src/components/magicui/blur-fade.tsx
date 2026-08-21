@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useInView, Variants } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import {
+  BlurFadeVariant,
+  createBlurFadeVariants,
+} from "@/components/magicui/blur-fade-variants";
 
 interface BlurFadeProps {
   children: React.ReactNode;
   className?: string;
-  variant?: {
-    hidden: { y: number; opacity?: number; filter?: string };
-    visible: { y: number; opacity?: number; filter?: string };
-  };
+  variant?: BlurFadeVariant;
   duration?: number;
   delay?: number;
   yOffset?: number;
@@ -35,11 +36,7 @@ const BlurFade = ({
     margin: inViewMargin as any,
   });
   const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
+  const combinedVariants = variant || createBlurFadeVariants(yOffset, blur);
   return (
     <motion.div
       ref={ref}

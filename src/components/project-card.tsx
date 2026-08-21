@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
+import { cn, spotlightGradient } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -100,10 +100,8 @@ export function ProjectCard({
       <motion.div
         className="pointer-events-none absolute inset-0 z-10 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          background: useTransform(
-            [spotlightX, spotlightY],
-            ([x, y]) =>
-              `radial-gradient(350px circle at ${x}px ${y}px, hsl(243 75% 65% / 0.06), transparent 60%)`
+          background: useTransform([spotlightX, spotlightY], ([x, y]) =>
+            spotlightGradient(x as number, y as number, 350, 0.06)
           ),
         }}
       />

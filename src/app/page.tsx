@@ -1,3 +1,4 @@
+import { BulletListItem } from "@/components/bullet-list";
 import Contact from "@/components/Contact";
 import Footer from "@/components/footer";
 import HeroParallax from "@/components/hero-parallax";
@@ -7,6 +8,7 @@ import { ProjectCard } from "@/components/project-card";
 import { ResumeCard } from "@/components/resume-card";
 import SectionHeader from "@/components/section-header";
 import SkillsGrid from "@/components/skills-grid";
+import { Timeline, TimelineItem } from "@/components/timeline";
 import TypewriterText from "@/components/typewriter-text";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -140,24 +142,15 @@ export default function Page() {
             </div>
 
             <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5 shrink-0">&#8227;</span>
-                <span className="leading-relaxed">
-                  Building backend services and REST APIs with <span className="text-foreground font-medium">NestJS, PostgreSQL, MongoDB, and Redis</span>, including asynchronous background queue processing with <span className="text-foreground font-medium">BullMQ</span>.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5 shrink-0">&#8227;</span>
-                <span className="leading-relaxed">
-                  Shipping full-stack features in <span className="text-foreground font-medium">React and Next.js</span>, and developing cross-platform mobile functionality with <span className="text-foreground font-medium">React Native</span>.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5 shrink-0">&#8227;</span>
-                <span className="leading-relaxed">
-                  Mentoring incoming engineers through technical pair programming, code reviews, and clean architecture standards.
-                </span>
-              </li>
+              <BulletListItem>
+                Building backend services and REST APIs with <span className="text-foreground font-medium">NestJS, PostgreSQL, MongoDB, and Redis</span>, including asynchronous background queue processing with <span className="text-foreground font-medium">BullMQ</span>.
+              </BulletListItem>
+              <BulletListItem>
+                Shipping full-stack features in <span className="text-foreground font-medium">React and Next.js</span>, and developing cross-platform mobile functionality with <span className="text-foreground font-medium">React Native</span>.
+              </BulletListItem>
+              <BulletListItem>
+                Mentoring incoming engineers through technical pair programming, code reviews, and clean architecture standards.
+              </BulletListItem>
             </ul>
 
             <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
@@ -191,14 +184,13 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <SectionHeader number="03" title="Experience" />
           </BlurFade>
-          <div className="relative ml-4 sm:ml-5 border-l-2 border-primary/20 pl-4 sm:pl-6 space-y-6">
+          <Timeline>
             {DATA.work.map((work, id) => (
               <BlurFade
                 key={work.company}
                 delay={BLUR_FADE_DELAY * 12 + id * 0.05}
               >
-                <div className="relative">
-                  <div className="absolute -left-[23px] sm:-left-[33px] top-1 size-3 sm:size-4 rounded-full border-2 border-primary bg-background" />
+                <TimelineItem>
                   <ResumeCard
                     logoUrl={work.logoUrl}
                     altText={work.company}
@@ -209,10 +201,10 @@ export default function Page() {
                     period={`${work.start} - ${work.end ?? "Present"}`}
                     highlights={work.highlights}
                   />
-                </div>
+                </TimelineItem>
               </BlurFade>
             ))}
-          </div>
+          </Timeline>
         </div>
       </section>
 
@@ -223,14 +215,13 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 13}>
             <SectionHeader number="04" title="Education" titleClassName="font-semibold" />
           </BlurFade>
-          <div className="relative ml-4 sm:ml-5 border-l-2 border-primary/20 pl-4 sm:pl-6 space-y-6">
+          <Timeline>
             {DATA.education.map((education, id) => (
               <BlurFade
                 key={education.school}
                 delay={BLUR_FADE_DELAY * 14 + id * 0.05}
               >
-                <div className="relative">
-                  <div className="absolute -left-[23px] sm:-left-[33px] top-1 size-3 sm:size-4 rounded-full border-2 border-primary bg-background" />
+                <TimelineItem>
                   <ResumeCard
                     logoUrl={education.logoUrl}
                     altText={education.school}
@@ -238,10 +229,10 @@ export default function Page() {
                     subtitle={education.degree}
                     period={`${education.start} - ${education.end}`}
                   />
-                </div>
+                </TimelineItem>
               </BlurFade>
             ))}
-          </div>
+          </Timeline>
         </div>
       </section>
 

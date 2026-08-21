@@ -5,7 +5,12 @@ import { Button } from "./ui/button";
 import emailjs from "@emailjs/browser";
 import { toast, Toaster } from "sonner";
 import { DATA } from "@/data/resume";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
+
+const fieldClasses =
+  "w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors";
+const labelClasses = "text-xs font-medium text-muted-foreground";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -76,13 +81,13 @@ const Contact = () => {
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="text-xs font-medium text-muted-foreground">
+              <label className={labelClasses}>
                 Name
               </label>
               <input
                 type="text"
                 placeholder="Your name"
-                className="w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors"
+                className={fieldClasses}
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -92,13 +97,13 @@ const Contact = () => {
               />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-medium text-muted-foreground">
+              <label className={labelClasses}>
                 Email
               </label>
               <input
                 type="email"
                 placeholder="name@example.com"
-                className="w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors"
+                className={fieldClasses}
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
@@ -109,12 +114,12 @@ const Contact = () => {
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-medium text-muted-foreground">
+            <label className={labelClasses}>
               Message
             </label>
             <textarea
               placeholder="What are you working on?"
-              className="min-h-[120px] w-full glass rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-colors resize-none"
+              className={cn(fieldClasses, "min-h-[120px] resize-none")}
               value={formData.message}
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
