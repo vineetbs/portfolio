@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { logError } from "@/lib/errors";
 
 interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -24,8 +25,22 @@ Avatar.displayName = "Avatar";
 interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {}
 
 const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
-  ({ className, src, alt, ...props }, ref) => {
-    const [hasError, setHasError] = React.useState(!src);
+  ({ className, src, alt, onError, ...props }, ref) => {
+    const [hasError, setHasError] = React.useState(false);
+
+    React.useEffect(() => setHasError(false), [src]);
+
+    const handleError = React.useCallback(
+      (event: React.SyntheticEvent<HTMLImageElement, Event>) => {
+        setHasError(true);
+        logError(
+          "AvatarImage",
+          new Error(`Failed to load avatar image: ${String(src)}`)
+        );
+        onError?.(event);
+      },
+      [onError, src]
+    );
 
     if (hasError || !src) return null;
 
@@ -34,9 +49,9 @@ const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
         ref={ref}
         src={src}
         alt={alt || ""}
-        onError={() => setHasError(true)}
-        className={cn("aspect-square h-full w-full object-contain", className)}
         {...props}
+        onError={handleError}
+        className={cn("aspect-square h-full w-full object-contain", className)}
       />
     );
   }
