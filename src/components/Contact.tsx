@@ -6,6 +6,47 @@ import emailjs from "@emailjs/browser";
 import { toast, Toaster } from "sonner";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
+import { getErrorMessage, getErrorStatus, logError } from "@/lib/errors";
+
+const EMAILJS_CONFIG = {
+  serviceId: process.env.NEXT_PUBLIC_SERVICE_ID,
+  templateId: process.env.NEXT_PUBLIC_TEMPLATE_ID,
+  publicKey:
+    process.env.NEXT_PUBLIC_PUBLIC_KEY ??
+    process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+};
+
+const ENV_VAR_NAMES: Record<keyof typeof EMAILJS_CONFIG, string> = {
+  serviceId: "NEXT_PUBLIC_SERVICE_ID",
+  templateId: "NEXT_PUBLIC_TEMPLATE_ID",
+  publicKey: "NEXT_PUBLIC_PUBLIC_KEY",
+};
+
+function missingEmailJsVars(): string[] {
+  return (Object.keys(EMAILJS_CONFIG) as (keyof typeof EMAILJS_CONFIG)[])
+    .filter((key) => !EMAILJS_CONFIG[key])
+    .map((key) => ENV_VAR_NAMES[key]);
+}
+
+function submitErrorMessage(error: unknown): string {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return "You appear to be offline. Check your connection and try again.";
+  }
+
+  const status = getErrorStatus(error);
+  if (status === 429) {
+    return "Too many messages sent. Please wait a moment and try again.";
+  }
+  if (status !== undefined && status >= 400 && status < 500) {
+    return `The contact form is misconfigured (${status}: ${getErrorMessage(
+      error
+    )}). Please email me directly instead.`;
+  }
+
+  return `Something went wrong: ${getErrorMessage(
+    error
+  )}. Please try again or email me directly.`;
+}
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -15,35 +56,39 @@ const Contact = () => {
   });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    const serviceId = process.env.NEXT_PUBLIC_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_PUBLIC_KEY || process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    const form = e.currentTarget;
 
-    if (!serviceId || !templateId || !publicKey) {
-      toast.error("EmailJS keys missing. Please set NEXT_PUBLIC_SERVICE_ID, NEXT_PUBLIC_TEMPLATE_ID, and NEXT_PUBLIC_PUBLIC_KEY in .env.local or Vercel.");
+    if (loading) return;
+
+    const missing = missingEmailJsVars();
+    if (missing.length > 0) {
+      const message = `Contact form is not configured: missing ${missing.join(
+        ", "
+      )}.`;
+      logError("Contact.config", new Error(message));
+      toast.error(`${message} Please email me at ${DATA.contact.email} instead.`);
       return;
     }
 
+    const { serviceId, templateId, publicKey } = EMAILJS_CONFIG as {
+      serviceId: string;
+      templateId: string;
+      publicKey: string;
+    };
+
     setLoading(true);
-    emailjs
-      .sendForm(
-        serviceId,
-        templateId,
-        e.target as HTMLFormElement,
-        publicKey
-      )
-      .then(() => {
-        setFormData({ name: "", email: "", message: "" });
-        toast.success("Message sent! I'll get back to you soon.");
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again.");
-        console.error("EmailJS Error:", error);
-      })
-      .finally(() => setLoading(false));
+    try {
+      await emailjs.sendForm(serviceId, templateId, form, publicKey);
+      setFormData({ name: "", email: "", message: "" });
+      toast.success("Message sent! I'll get back to you soon.");
+    } catch (error) {
+      logError("Contact.sendForm", error);
+      toast.error(submitErrorMessage(error));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

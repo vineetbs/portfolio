@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { logError } from "@/lib/errors";
 
 function Table({ data }: { data: { headers: string[]; rows: string[][] } }) {
   let headers = data.headers.map((header, index) => (
@@ -25,7 +26,12 @@ function Table({ data }: { data: { headers: string[]; rows: string[][] } }) {
 }
 
 function CustomLink(props: any) {
-  let href = props.href;
+  const href = props.href;
+
+  if (typeof href !== "string" || href.length === 0) {
+    logError("mdx.CustomLink", new Error("Link rendered without an href"));
+    return <span {...props} />;
+  }
 
   if (href.startsWith("/")) {
     return (
@@ -46,10 +52,20 @@ function RoundedImage(props: any) {
   return <Image alt={props.alt} className="rounded-lg" {...props} />;
 }
 
+/** Flattens nested MDX children into plain text so slugs stay meaningful. */
+function toText(node: React.ReactNode): string {
+  if (node === null || node === undefined || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(toText).join("");
+  if (React.isValidElement(node)) {
+    return toText((node.props as { children?: React.ReactNode }).children);
+  }
+  return "";
+}
+
 // This replaces rehype-slug
 function slugify(str: string) {
   return str
-    .toString()
     .toLowerCase()
     .trim() // Remove whitespace from both ends of a string
     .replace(/\s+/g, "-") // Replace spaces with -
@@ -60,7 +76,17 @@ function slugify(str: string) {
 
 function createHeading(level: number) {
   const Heading = ({ children }: { children: React.ReactNode }) => {
-    let slug = slugify(children as string);
+    const text = toText(children);
+    const slug = slugify(text);
+
+    if (!slug) {
+      logError(
+        "mdx.createHeading",
+        new Error(`Heading h${level} produced an empty slug; anchor link omitted`)
+      );
+      return React.createElement(`h${level}`, null, children);
+    }
+
     return React.createElement(
       `h${level}`,
       { id: slug },
